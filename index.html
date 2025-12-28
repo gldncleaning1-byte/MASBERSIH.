@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bisnis Layanan</title>
+    <style>
+        /* CSS Sederhana */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+        nav button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        nav button:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        section {
+            display: none;
+            padding: 40px;
+            background-color: white;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #profil { /* Home default tidak perlu, karena kita pakai profil sebagai contoh awal atau langsung nav */
+            display: block; /* Ubah sesuai keinginan, misalnya profil atau pemesanan yang pertama muncul */
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input, select, button {
+            margin: 10px 0;
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        .person-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            text-align: center;
+            display: inline-block;
+        }
+        .person-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .social-link img {
+            width: 30px;
+            margin-right: 10px;
+        }
+        @media (max-width: 600px) {
+            section {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Selamat Datang di MAS_BERSIHi</h1>
+        <p>Pilih menu di bawah untuk menjelajahi.</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('profil')">Profil Bisnis</button>
+        <button onclick="showSection('pemesanan')">Pemesanan</button>
+        <button onclick="showSection('kemitraan')">Kemitraan</button>
+        <button onclick="showSection('sosial')">Sosial Media</button>
+    </nav>
+
+    <section id="profil">
+        <h2>Profil Bisnis</h2>
+        <p><strong>Nama Bisnis:</strong> Layanan Jasa Profesional</p>
+        <p><strong>Deskripsi Bisnis:</strong> Kami menyediakan layanan berkualitas tinggi untuk kebutuhan sehari-hari Anda, dengan mitra terpercaya di berbagai domisili.</p>
+        <p><strong>Daftar Layanan:</strong></p>
+        <ul>
+            <li>Layanan Cleaning kos-kosan</li>
+            <li>Layanan Cleaning rumah</li>
+            <li>Layanan Cleaning kontrakan</li>
+        </ul>
+        <p><strong>Informasi Kontak:</strong> Email: info@bisnisku.com | Telepon: 0812-3456-7890</p>
+    </section>
+
+    <section id="pemesanan">
+        <h2>Pemesanan</h2>
+        <div id="pemesanan-step1">
+            <label for="domisili">Pilih Domisili:</label>
+            <select id="domisili">
+                <option value="">-- Pilih --</option>
+                <option value="jakarta">Jakarta</option>
+                <option value="depok">Depok</option>
+            </select>
+            <button onclick="lanjutAlamat()">Lanjut</button>
+        </div>
+        <div id="pemesanan-step2" style="display: none;">
+            <label for="alamat">Alamat Lengkap:</label>
+            <input type="text" id="alamat" placeholder="Masukkan alamat lengkap Anda">
+            <button onclick="tampilMitra()">Lanjut</button>
+        </div>
+        <div id="pemesanan-step3" style="display: none;">
+            <h3>Pilih Mitra di Domisili Anda</h3>
+            <div id="mitra-list"></div>
+            <button onclick="showSection('profil')" style="display: none;" id="kembali-home">Kembali</button>
+        </div>
+        <div id="pemesanan-step4" style="display: none;">
+            <h3>Mode Pembayaran</h3>
+            <button onclick="bayar('Transfer Bank')">Transfer Bank</button>
+            <button onclick="bayar('Transfer E-Wallet')">Transfer E-Wallet</button>
+            <p id="pembayaran-info"></p>
+        </div>
+    </section>
+
+    <section id="kemitraan">
+        <h2>Kemitraan</h2>
+        <div id="kemitraan-step1">
+            <button onclick="mulaiDaftarMitra()">Daftar sebagai Mitra</button>
+        </div>
+        <div id="kemitraan-step2" style="display: none;">
+            <h3>Isi Biodata</h3>
+            <form id="biodata-form">
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="email" placeholder="Email" required>
+                <input type="text" placeholder="Domisili" required>
+                <button type="button" onclick="lanjutUploadFoto()">Lanjut</button>
+            </form>
+        </div>
+        <div id="kemitraan-step3" style="display: none;">
+            <h3>Upload Pas Foto</h3>
+            <input type="file" id="pas-foto" accept="image/*">
+            <button onclick="kirimFoto()">Kirim</button>
+        </div>
+        <div id="kemitraan-step4" style="display: none;">
+            <h3>Informasi</h3>
+            <p>Penerimaan sebagai mitra akan diinformasikan melalui email. Terima kasih!</p>
+        </div>
+    </section>
+
+    <section id="sosial">
+        <h2>Sosial Media</h2>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=IG" alt="Instagram">
+            <a href="https://instagram.com/bisnisku" target="_blank">Instagram: @bisnisku</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=FB" alt="Facebook">
+            <a href="https://facebook.com/bisnisku" target="_blank">Facebook: BisnisKu</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=TW" alt="Twitter">
+            <a href="https://twitter.com/bisnisku" target="_blank">Twitter: @bisnisku</a>
+        </div>
+    </section>
+
+    <!-- Footer telah dihapus sesuai permintaan -->
+
+    <script>
+        // Fungsi untuk menampilkan section
+        function showSection(id) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            resetSteps(id);
+        }
+
+        function resetSteps(id) {
+            if (id === 'pemesanan') {
+                document.getElementById('pemesanan-step1').style.display = 'block';
+                document.getElementById('pemesanan-step2').style.display = 'none';
+                document.getElementById('pemesanan-step3').style.display = 'none';
+                document.getElementById('pemesanan-step4').style.display = 'none';
+            } else if (id === 'kemitraan') {
+                document.getElementById('kemitraan-step1').style.display = 'block';
+                document.getElementById('kemitraan-step2').style.display = 'none';
+                document.getElementById('kemitraan-step3').style.display = 'none';
+                document.getElementById('kemitraan-step4').style.display = 'none';
+            }
+        }
+
+        // Fungsi Pemesanan
+        function lanjutAlamat() {
+            const domisili = document.getElementById('domisili').value;
+            if (domisili) {
+                document.getElementById('pemesanan-step1').style.display = 'none';
+                document.getElementById('pemesanan-step2').style.display = 'block';
+            } else {
+                alert('Pilih domisili terlebih dahulu!');
+            }
+        }
+
+        function tampilMitra() {
+            const alamat = document.getElementById('alamat').value;
+            const domisili = document.getElementById('domisili').value;
+            if (alamat) {
+                document.getElementById('pemesanan-step2').style.display = 'none';
+                document.getElementById('pemesanan-step3').style.display = 'block';
+                const mitraList = document.getElementById('mitra-list');
+                mitraList.innerHTML = '';
+
+                const mitraData = {
+                    jakarta: [
+                        { nama: 'Mitra Jakarta 1', biodata: 'Pengalaman 5 tahun', foto: 'https://via.placeholder.com/100?text=J1' },
+                        { nama: 'Mitra Jakarta 2', biodata: 'Spesialis Cleaning', foto: 'https://via.placeholder.com/100?text=J2' }
+                    ],
+                    depok: [
+                        { nama: 'Mitra Depok 1', biodata: 'Pengalaman 3 tahun', foto: 'https://via.placeholder.com/100?text=D1' },
+                        { nama: 'Mitra Depok 2', biodata: 'Spesialis Perbaikan', foto: 'https://via.placeholder.com/100?text=D2' }
+                    ]
+                };
+
+                const mitra = mitraData[domisili] || [];
+                mitra.forEach(m => {
+                    const card = document.createElement('div');
+                    card.className = 'person-card';
+                    card.innerHTML = `
+                        <img src="${m.foto}" alt="${m.nama}">
+                        <p><strong>${m.nama}</strong></p>
+                        <p>${m.biodata}</p>
+                        <button onclick="pilihMitra('${m.nama}')">Pilih</button>
+                    `;
+                    mitraList.appendChild(card);
+                });
+            } else {
+                alert('Isi alamat lengkap!');
+            }
+        }
+
+        function pilihMitra(nama) {
+            alert(`Anda memilih ${nama}. Lanjut ke pembayaran.`);
+            document.getElementById('pemesanan-step3').style.display = 'none';
+            document.getElementById('pemesanan-step4').style.display = 'block';
+        }
+
+        function bayar(metode) {
+            document.getElementById('pembayaran-info').innerText = `Pembayaran melalui ${metode}. Instruksi akan dikirim via email. Terima kasih!`;
+            document.getElementById('kembali-home').style.display = 'block';
+        }
+
+        // Fungsi Kemitraan
+        function mulaiDaftarMitra() {
+            document.getElementById('kemitraan-step1').style.display = 'none';
+            document.getElementById('kemitraan-step2').style.display = 'block';
+        }
+
+        function lanjutUploadFoto() {
+            document.getElementById('kemitraan-step2').style.display = 'none';
+            document.getElementById('kemitraan-step3').style.display = 'block';
+        }
+
+        function kirimFoto() {
+            const file = document.getElementById('pas-foto').files[0];
+            if (file) {
+                alert('Pas foto berhasil diupload (simulasi).');
+                document.getElementById('kemitraan-step3').style.display = 'none';
+                document.getElementById('kemitraan-step4').style.display = 'block';
+            } else {
+                alert('Upload pas foto terlebih dahulu!');
+            }
+        }
+
+        // Default tampilkan Profil Bisnis saat pertama kali dibuka
+        showSection('profil');
+    </script>
+
+</body>
+</html>
